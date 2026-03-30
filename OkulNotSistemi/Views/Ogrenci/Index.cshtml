@@ -13,6 +13,7 @@
         <th>ÖĞRENCİ CİNSİYET</th>
         <th>ÖĞRENCİ FOTO</th>
         <th>ÖĞRENCİ KULÜP</th>
+        <th>İŞLEMLER</th>
     </tr>
     <tbody>
         @foreach (var ogr in Model)
@@ -25,6 +26,11 @@
                 <td>@ogr.OGRCINSIYET</td>
                 <td>@ogr.OGRFOTO</td>
                 <td>@ogr.OGRKULUP</td>
+
+                <td>
+                    <a href="/Ogrenci/Sil/@ogr.OGRENCIID" class="btn btn-danger">Sil</a>
+                    <a href="/Ogrenci/Guncelle/@ogr.OGRENCIID" class="btn btn-warning">Güncelle</a>
+                </td>
             </tr>
         }
     </tbody>

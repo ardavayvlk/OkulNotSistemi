@@ -43,5 +43,25 @@ namespace OkulNotSistemi.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+
+        public ActionResult Sil(int id)
+        {
+            var ogrenci = db.TBLOGRENCI.Find(id);
+            if (ogrenci == null)
+            {
+                return HttpNotFound();
+            }
+            // Remove any grades/notes that reference this student to avoid FK constraint violation
+            var notlar = db.TBLNOTLAR.Where(n => n.OGRID == id).ToList();
+            foreach (var not in notlar)
+            {
+                db.TBLNOTLAR.Remove(not);
+            }
+            db.SaveChanges();
+
+            db.TBLOGRENCI.Remove(ogrenci);
+            db.SaveChanges();
+            return RedirectToAction("Index");
+        }
     }
 }

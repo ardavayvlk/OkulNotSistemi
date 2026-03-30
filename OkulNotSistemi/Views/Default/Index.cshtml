@@ -10,6 +10,7 @@
     <tr>
         <th>DERS ID</th>
         <th>DERS ADI</th>
+        <th>İŞLEMLER</th>
     </tr>
     <tbody>
         @foreach (var drs in Model)
@@ -17,6 +18,10 @@
             <tr>
                 <td>@drs.DERSID</td>
                 <td>@drs.DERSAD</td>
+                <td>
+                    <a href="/Default/Sil/@drs.DERSID" class="btn btn-danger">Sil</a>    
+                    <a href="/Default/Guncelle/@drs.DERSID" class="btn btn-warning">Güncelle</a>
+                </td>
             </tr>
         }
     </tbody>

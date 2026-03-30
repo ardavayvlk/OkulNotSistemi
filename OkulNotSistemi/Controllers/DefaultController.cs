@@ -29,5 +29,26 @@ namespace OkulNotSistemi.Controllers
             db.SaveChanges(); //değişiklikleri kaydet
             return View();
         }
+
+        public ActionResult Sil(int id)
+        {
+            var ders = db.TBLDERSLER.Find((byte)id);
+            if (ders == null)
+            {
+                return HttpNotFound();
+            }
+
+            // Ders ile ilişkili not kayıtlarını sil (FK kısıtlamasını önlemek için)
+            var notlar = db.TBLNOTLAR.Where(n => n.DERSID == (byte?)id).ToList();
+            foreach (var not in notlar)
+            {
+                db.TBLNOTLAR.Remove(not);
+            }
+            db.SaveChanges();
+
+            db.TBLDERSLER.Remove(ders);
+            db.SaveChanges();
+            return RedirectToAction("Index");
+        }
     }
 }

@@ -10,7 +10,7 @@
         <th>KULÜP ID</th>
         <th>KULÜP ADI</th>
         <th>KULÜP KONTENJANI</th>
-
+        <th>İŞLEMLER</th>
     </tr>
 
     <tbody>
@@ -20,6 +20,10 @@
                 <td>@klp.KULUPID</td>
                 <td>@klp.KULUPAD</td>
                 <td>@klp.KULUPKONTENJAN</td>
+                <td>
+                    <a href="/Kulupler/Sil/@klp.KULUPID" class="btn btn-danger">Sil</a>
+                    <a href="/Kulupler/Guncelle/@klp.KULUPID" class="btn btn-warning">Güncelle</a>
+                </td>
             </tr>
         }
     </tbody>

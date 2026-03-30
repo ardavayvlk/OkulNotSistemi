@@ -29,5 +29,26 @@ namespace OkulNotSistemi.Controllers
             db.SaveChanges();
             return View();
         }
+
+        public ActionResult Sil(int id)
+        {
+            var kulup = db.TBLKULUPLER.Find(id);
+            if (kulup == null)
+            {
+                return HttpNotFound();
+            }
+
+            // Nullify or detach any students referencing this club to avoid FK constraint violation
+            var ogrenciler = db.TBLOGRENCI.Where(o => o.OGRKULUP == (byte?)id).ToList();
+            foreach (var ogr in ogrenciler)
+            {
+                ogr.OGRKULUP = null;
+            }
+            db.SaveChanges();
+
+            db.TBLKULUPLER.Remove(kulup);
+            db.SaveChanges();
+            return RedirectToAction("Index");
+        }
     }
 }
