@@ -1,0 +1,52 @@
+﻿@model OkulNotSistemi.Models.EntityFramework.TBLOGRENCI
+@{
+    ViewBag.Title = "YeniOgrenci";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Yeni Öğrenci Kaydı</h2>
+<form method="post" class="form-group">
+    <div>
+        <label>Öğrenci İsim</label>
+        <input type="text" class="form-control" name="OGRAD" />
+    </div>
+    <div style="margin-top:10px;">
+        <label>Öğrenci Soyisim</label>
+        <input type="text" class="form-control" name="OGRSOYAD" />
+    </div>
+    <div style="margin-top:10px;">
+        <label>Öğrenci Cinsiyet</label>
+        <input type="text" class="form-control" name="OGRCINSIYET" />
+    </div>
+    <div style="margin-top:10px;">
+        <label>Öğrenci Foto</label>
+        <input type="text" class="form-control" name="OGRFOTO" />
+    </div>
+    <div style="margin-top:10px;">
+        <label>Öğrenci Kulüp</label>
+        @Html.DropDownListFor(m=>m.TBLKULUPLER.KULUPID, (List<SelectListItem>) ViewBag.dgr, new {@class="form-control"})
+    </div>
+
+    @*/**/dropdownlist kullanımı: 1- listenin adı, 2- değerler, 3-başlangıçta görünecek olan yazı, 4- new parametresi ile özelleştirme / stillendirme kodu*@
+    @*<div style="margin-top:10px;"> 
+        <label>Şehir Seçimi</label>
+        @Html.DropDownList("Şehirler", new[]
+   {
+       new SelectListItem(){Value="1",Text="İstanbul"},
+       new SelectListItem(){Value="2", Text="Muğla"},
+       new SelectListItem(){Value="3", Text="İzmir"},
+       new SelectListItem(){Value="4", Text="Aydın"},
+
+   }, "Şehir Seçiniz", new {@class = "form-control" })
+    </div>*@
+
+
+    @*<div style="margin-top:10px;">
+        @Html.DropDownList("DersAd", null,"Ders seçiniz", new {@class ="form-control" })
+    </div>*@
+
+    <div style="margin-top:10px;">
+        <button class="btn btn-success">Öğrenci Ekle</button>
+    </div>
+</form>
+

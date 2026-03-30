@@ -1,0 +1,19 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Hesap Makinesi</h2>
+<br />
+<form method="post" class="form-group" >
+    <div>
+        Sayı1: <input type="text" id="sayi1" name="sayi1" />
+        <br />
+        Sayı2: <input type="text" id="sayi2" name="sayi2" />
+        <br />
+        <button class="btn btn-danger">Topla</button>
+        Sonuç: @ViewBag.snc
+    </div>
+</form>
+
