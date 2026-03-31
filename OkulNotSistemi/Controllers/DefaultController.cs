@@ -50,5 +50,11 @@ namespace OkulNotSistemi.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+
+        public ActionResult DersGetir(int id)
+        {
+            var ders2 = db.TBLDERSLER.Find(id);   
+            return View("DersGetir", ders2);
+        }
     }
 }

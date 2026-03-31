@@ -1,0 +1,23 @@
+﻿@model OkulNotSistemi.Models.EntityFramework.TBLKULUPLER
+@{
+    ViewBag.Title = "KulupGetir";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Kulüp Getirme Sayfası</h2>
+
+@using (Html.BeginForm("Guncelle", "Kulupler", FormMethod.Post)) 
+    //1. tırnak form ilk yüklendiğinde hangi action result çalışacağı
+    //2. tırnak hangi controller 3. tırnak hangi methodla post işlemi yapılacağı*
+
+    {
+    <div class="form-group">
+        @Html.LabelFor(model => model.KULUPAD)
+        @Html.TextBoxFor(model => model.KULUPAD, new { @class = "form-control" })
+    </div>
+@Html.HiddenFor(model => model.KULUPID) @*Gizli bir şekilde kulüp id'sini tutar*@   
+<div style="margin-top:10px;">
+    <button  class="btn btn-success">Güncelle</button> 
+</div>
+  }
+

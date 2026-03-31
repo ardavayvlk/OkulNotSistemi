@@ -50,5 +50,12 @@ namespace OkulNotSistemi.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+
+        public ActionResult KulupGetir(int id) 
+        { 
+            var kulup2 = db.TBLKULUPLER.Find(id);   
+            return View("KulupGetir", kulup2);
+        
+        }
     }
 }

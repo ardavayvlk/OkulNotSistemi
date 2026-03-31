@@ -63,5 +63,21 @@ namespace OkulNotSistemi.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+
+        public ActionResult OgrenciGetir(int? id)
+        {
+            if (!id.HasValue)
+            {
+                // Eğer id eksikse Index sayfasına yönlendir (kullanıcı doğrudan URL ile gelmiş olabilir)
+                return RedirectToAction("Index");
+            }
+
+            var ogrenci = db.TBLOGRENCI.Find(id.Value);
+            if (ogrenci == null)
+            {
+                return HttpNotFound();
+            }
+            return View("OgrenciGetir", ogrenci);
+        }
     }
 }
